@@ -1,3 +1,6 @@
+# Normalize line endings for every text file (macOS + Windows)
+* text=auto
+
 # Unity text assets: let Git diff/merge them as text
 *.unity     text eol=lf
 *.prefab    text eol=lf
