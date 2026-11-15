@@ -100,8 +100,9 @@ This also upgrades other packages that depend on `curl` (for example PHP), so ch
 In Unity Hub:
 
 1. **Sign in** with a Unity account (create a free one if needed) and activate a **Personal** license when it asks (*Preferences → Licenses → Add → Get a free personal license*).
-2. Go to **Installs → Install Editor** and pick the latest **Unity 6 LTS** version (`6000.x.y`, marked *LTS*).
-   - **Both of you must install exactly the same version** (e.g. `6000.0.xx f1`). Agree on it before installing.
+2. Install the project's editor version: **Unity 6.3 LTS — `6000.3.28f1`**.
+   - Easiest way: with Unity Hub installed, open this link in the browser: `unityhub://6000.3.28f1/8f082d2fe476` (or *Installs → Install Editor → Archive*, and search for `6000.3.28f1`).
+   - **Everyone must install exactly this version.** Don't pick the version Hub marks as *Recommended*: it can be a newer non-LTS release (for example Unity 6.6), and a project saved in a newer editor can't go back to an older one.
 3. In the modules list, add build support for **the other** operating system, so either of you can build for both:
    - On **macOS** → **Windows Build Support (Mono)**
    - On **Windows** → **Mac Build Support (Mono)**
@@ -113,7 +114,7 @@ In Unity Hub:
 **VS Code (recommended):**
 
 - macOS: `brew install --cask visual-studio-code dotnet-sdk`
-- Windows: `winget install --id Microsoft.VisualStudioCode -e` and `winget install --id Microsoft.DotNet.SDK.8 -e`
+- Windows: `winget install --id Microsoft.VisualStudioCode -e` and `winget install --id Microsoft.DotNet.SDK.11 -e` (any .NET SDK 8 or newer works; if this ID isn't found, run `winget search Microsoft.DotNet.SDK` and install the highest number)
 
 Then, on both:
 
@@ -146,7 +147,10 @@ Unity Hub won't create a project inside a folder that already has files, so crea
    - *Edit → Project Settings → Version Control → Mode:* **Visible Meta Files**
    - *Edit → Project Settings → Player → Other Settings → Scripting Backend:* **Mono** (lets you build Windows and macOS versions from either computer)
    - *Edit → Project Settings → Player → Other Settings → Active Input Handling:* **Input System Package (New)**
+   - *Edit → Project Settings → Player → Product Name:* **Cabana na Floresta** (this is the name of the built `.exe` / `.app`)
 6. Create the project folder `Assets/_Project/` with subfolders `Art/Models`, `Materials`, `Textures`, `Audio`, `Prefabs`, `Scenes`, `Scripts`.
+   - In *Window → Package Management → Package Manager*, install **Test Framework** (used by the automated tests) and remove **Version Control** (we use Git).
+   - Delete the template's sample files: `Assets/TutorialInfo/`, `Assets/Readme.asset` and `Assets/Scenes/`.
 7. Close Unity, then commit and push:
 
    ```sh
@@ -189,6 +193,6 @@ Test each build **on a real computer of that system** (for Windows: a lab comput
 - [ ] `git lfs version` prints a version
 - [ ] `gh auth status` says you're logged in
 - [ ] Blender opens, and both of you have the same major version
-- [ ] Unity Hub shows the same Unity 6 LTS version on both computers, plus build support for the other OS
+- [ ] Unity Hub shows **6000.3.28f1** on every computer, plus build support for the other OS
 - [ ] The project opens in Unity without errors in the Console
 - [ ] `git status` is clean after opening the project (no `Library/` or `Temp/` files listed)
