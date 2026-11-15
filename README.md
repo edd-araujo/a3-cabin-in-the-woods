@@ -83,11 +83,21 @@ O guia completo de instalação (Git LFS, Blender, Unity Hub e editor) está em 
    No Windows, clone perto da raiz do disco (ex.: `C:\Dev`) para não passar do limite de 260 caracteres nos caminhos.
 
 3. No **Unity Hub**: _Projects → Add → Add project from disk_ e selecione a pasta clonada. Se o Hub pedir, instale a versão **6000.3.28f1**.
-4. Abra a cena principal em `Assets/_Project/Scenes` e aperte **Play**.
+4. Abra a cena principal `Assets/_Project/Scenes/Principal.unity` e aperte **Play**.
 
 ### Rodando os testes
 
 No Unity: _Window → General → Test Runner_ → abas **EditMode** e **PlayMode** → **Run All**.
+
+No Mac, pela linha de comando (com o projeto fechado no Unity), a partir da raiz do repositório:
+
+```sh
+UNITY=/Applications/Unity/Hub/Editor/6000.3.28f1/Unity.app/Contents/MacOS/Unity
+"$UNITY" -batchmode -projectPath . -runTests -testPlatform EditMode -testResults Logs/testes-EditMode.xml -logFile Logs/testes-EditMode.log
+"$UNITY" -batchmode -projectPath . -runTests -testPlatform PlayMode -testResults Logs/testes-PlayMode.xml -logFile Logs/testes-PlayMode.log
+```
+
+O comando termina com código `0` se todos os testes passarem e `2` se algum falhar; os detalhes ficam no XML em `Logs/`. Os testes de Play Mode usam a cena mínima `Assets/_Project/Tests/PlayMode/CenaDeTeste.unity` (chão + jogador).
 
 ## Estrutura do repositório
 
@@ -100,6 +110,7 @@ No Unity: _Window → General → Test Runner_ → abas **EditMode** e **PlayMod
 │   │   ├── Prefabs/        # Cabana, Interior, Exterior, Jogador
 │   │   ├── Scenes/
 │   │   ├── Scripts/
+│   │   ├── Tests/          # testes Edit Mode e Play Mode (+ cena mínima de teste)
 │   │   └── Textures/
 │   └── Settings/           # configurações do URP
 ├── Blender/                # arquivos-fonte .blend (fora de Assets)
