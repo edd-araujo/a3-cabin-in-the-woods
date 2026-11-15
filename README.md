@@ -1,35 +1,23 @@
 # Cabana na Floresta
 
-Ambiente virtual imersivo e explorável em primeira pessoa: uma cabana aconchegante numa clareira de floresta de pinheiros ao entardecer, em estilo **low-poly estilizado**. Os modelos 3D são feitos no **Blender** e o ambiente é montado no **Unity**.
-
-Projeto da avaliação **A3** da disciplina **Computação Gráfica e Realidade Virtual** — UNIFACS, 2026.
-Apresentação: **03/12/2026**.
+Ambiente virtual imersivo e explorável em primeira pessoa, com modelos 3D feitos no **Blender** e o ambiente montado no **Unity**.
 
 > **Status:** em desenvolvimento. O andamento está nas [issues](https://github.com/edd-araujo/a3-cabin-in-the-woods/issues) do repositório.
 
----
+## Sobre o projeto
 
-## A proposta
+Este projeto foi desenvolvido para a avaliação **A3** da disciplina **Computação Gráfica e Realidade Virtual**, da **UNIFACS – Universidade Salvador**. A proposta da avaliação é modelar elementos no Blender e montá-los no Unity, criando um ambiente virtual imersivo que possa ser explorado e demonstrado em sala.
 
-O jogador chega pela trilha até uma cabana de madeira, iluminada por dentro, no meio de uma clareira cercada de pinheiros. A luz quente da lareira e das janelas contrasta com o céu frio do entardecer.
+O tema escolhido é uma **cabana aconchegante numa clareira de floresta de pinheiros ao entardecer**, em estilo **low-poly estilizado**. A luz quente da lareira e das janelas contrasta com o céu frio do entardecer.
 
-- **Exterior:** clareira com trilha de terra, pinheiros e rochas, um pequeno lago com deque de madeira e uma pilha de lenha ao lado da cabana.
-- **Interior:** um cômodo único com lareira, cama, mesa com cadeiras, estante com livros, tapete e luminárias.
-- **Interações:** abrir e fechar a porta, ligar e desligar as luminárias e acender e apagar a lareira, com dicas na tela ("Pressione E para…").
-- **Som:** ambiente de floresta do lado de fora e fogo crepitando perto da lareira.
-- **Menus:** tela inicial e menu de pausa, com todos os textos em português.
-- **Plataformas:** Windows e macOS.
+| Informação   | Detalhe                                |
+| ------------ | -------------------------------------- |
+| Instituição  | UNIFACS – Universidade Salvador        |
+| Disciplina   | Computação Gráfica e Realidade Virtual |
+| Semestre     | 2026.2                                 |
+| Apresentação | 03/12/2026                             |
 
-## Controles
-
-| Tecla       | Ação                                   |
-| ----------- | -------------------------------------- |
-| **W A S D** | Andar                                  |
-| **Mouse**   | Olhar ao redor                         |
-| **E**       | Interagir (porta, luminárias, lareira) |
-| **Esc**     | Pausar                                 |
-
-## Equipe
+## Integrantes
 
 | Integrante                      | RA         | GitHub                                                     |
 | ------------------------------- | ---------- | ---------------------------------------------------------- |
@@ -47,6 +35,26 @@ O jogador chega pela trilha até uma cabana de madeira, iluminada por dentro, no
 | **Blender**                         | 5.3 — modelagem de todos os modelos 3D                                               |
 | **C#**                              | scripts (backend **Mono**, para gerar builds de Windows e macOS em qualquer máquina) |
 | **Git + Git LFS**                   | versionamento; arquivos binários (.blend, .fbx, imagens, áudio) vão pelo LFS         |
+
+## O ambiente
+
+O jogador chega pela trilha até uma cabana de madeira, iluminada por dentro, no meio de uma clareira cercada de pinheiros.
+
+- **Exterior:** clareira com trilha de terra, pinheiros e rochas, um pequeno lago com deque de madeira e uma pilha de lenha ao lado da cabana.
+- **Interior:** um cômodo único com lareira, cama, mesa com cadeiras, estante com livros, tapete e luminárias.
+- **Interações:** abrir e fechar a porta, ligar e desligar as luminárias e acender e apagar a lareira, com dicas na tela ("Pressione E para…").
+- **Som:** ambiente de floresta do lado de fora e fogo crepitando perto da lareira.
+- **Menus:** tela inicial e menu de pausa, com todos os textos em português.
+- **Plataformas:** Windows e macOS.
+
+### Controles
+
+| Tecla       | Ação                                   |
+| ----------- | -------------------------------------- |
+| **W A S D** | Andar                                  |
+| **Mouse**   | Olhar ao redor                         |
+| **E**       | Interagir (porta, luminárias, lareira) |
+| **Esc**     | Pausar                                 |
 
 ## Como executar
 
