@@ -1,0 +1,101 @@
+# Cabana na Floresta
+
+Ambiente virtual imersivo e explorável em primeira pessoa: uma cabana aconchegante numa clareira de floresta de pinheiros ao entardecer, em estilo **low-poly estilizado**. Os modelos 3D são feitos no **Blender** e o ambiente é montado no **Unity**.
+
+Projeto da avaliação **A3** da disciplina **Computação Gráfica e Realidade Virtual** — UNIFACS, 2026.
+Apresentação: **03/12/2026**.
+
+> **Status:** em desenvolvimento. O andamento está nas [issues](https://github.com/edd-araujo/a3-cabin-in-the-woods/issues) do repositório.
+
+---
+
+## A proposta
+
+O jogador chega pela trilha até uma cabana de madeira, iluminada por dentro, no meio de uma clareira cercada de pinheiros. A luz quente da lareira e das janelas contrasta com o céu frio do entardecer.
+
+- **Exterior:** clareira com trilha de terra, pinheiros e rochas, um pequeno lago com deque de madeira e uma pilha de lenha ao lado da cabana.
+- **Interior:** um cômodo único com lareira, cama, mesa com cadeiras, estante com livros, tapete e luminárias.
+- **Interações:** abrir e fechar a porta, ligar e desligar as luminárias e acender e apagar a lareira, com dicas na tela ("Pressione E para…").
+- **Som:** ambiente de floresta do lado de fora e fogo crepitando perto da lareira.
+- **Menus:** tela inicial e menu de pausa, com todos os textos em português.
+- **Plataformas:** Windows e macOS.
+
+## Controles
+
+| Tecla       | Ação                                   |
+| ----------- | -------------------------------------- |
+| **W A S D** | Andar                                  |
+| **Mouse**   | Olhar ao redor                         |
+| **E**       | Interagir (porta, luminárias, lareira) |
+| **Esc**     | Pausar                                 |
+
+## Equipe
+
+| Integrante                      | RA         | GitHub                                                     |
+| ------------------------------- | ---------- | ---------------------------------------------------------- |
+| Edioelson Júnior A. B. Teixeira | 1272318423 | [@edd-araujo](https://github.com/edd-araujo)               |
+| Hanspeter Dietiker              | 1272313332 | [@hanspeterdietiker](https://github.com/hanspeterdietiker) |
+
+## Tecnologias
+
+| Ferramenta                          | Versão / uso                                                                         |
+| ----------------------------------- | ------------------------------------------------------------------------------------ |
+| **Unity**                           | **6.3 LTS — `6000.3.28f1`**                                                          |
+| **Universal Render Pipeline (URP)** | renderização e pós-processamento                                                     |
+| **Input System** (novo)             | teclado e mouse                                                                      |
+| **Unity Test Framework**            | testes automatizados (Edit Mode e Play Mode)                                         |
+| **Blender**                         | 5.3 — modelagem de todos os modelos 3D                                               |
+| **C#**                              | scripts (backend **Mono**, para gerar builds de Windows e macOS em qualquer máquina) |
+| **Git + Git LFS**                   | versionamento; arquivos binários (.blend, .fbx, imagens, áudio) vão pelo LFS         |
+
+## Como executar
+
+### Versão pronta (build)
+
+- **Windows:** extraia a pasta inteira e abra o `.exe` (não copie só o `.exe`).
+- **macOS:** abra o `.app`. Como o app não é assinado pela Apple, na primeira vez clique com o botão direito → **Abrir**, ou rode no Terminal:
+
+  ```sh
+  xattr -dr com.apple.quarantine "Cabana na Floresta.app"
+  ```
+
+### A partir do código-fonte
+
+O guia completo de instalação (Git LFS, Blender, Unity Hub e editor) está em [`Docs/INSTALL.md`](Docs/INSTALL.md). Resumo:
+
+1. Instale o **Git LFS** antes de clonar e rode `git lfs install` uma vez.
+2. Clone e baixe os arquivos do LFS:
+
+   ```sh
+   gh repo clone edd-araujo/a3-cabin-in-the-woods
+   cd a3-cabin-in-the-woods
+   git lfs pull
+   ```
+
+   No Windows, clone perto da raiz do disco (ex.: `C:\Dev`) para não passar do limite de 260 caracteres nos caminhos.
+
+3. No **Unity Hub**: _Projects → Add → Add project from disk_ e selecione a pasta clonada. Se o Hub pedir, instale a versão **6000.3.28f1**.
+4. Abra a cena principal em `Assets/_Project/Scenes` e aperte **Play**.
+
+### Rodando os testes
+
+No Unity: _Window → General → Test Runner_ → abas **EditMode** e **PlayMode** → **Run All**.
+
+## Estrutura do repositório
+
+```
+├── Assets/
+│   ├── _Project/           # tudo o que é nosso
+│   │   ├── Art/Models/     # FBX exportados do Blender
+│   │   ├── Audio/
+│   │   ├── Materials/
+│   │   ├── Prefabs/        # Cabana, Interior, Exterior, Jogador
+│   │   ├── Scenes/
+│   │   ├── Scripts/
+│   │   └── Textures/
+│   └── Settings/           # configurações do URP
+├── Blender/                # arquivos-fonte .blend (fora de Assets)
+├── Docs/                   # barema da A3 e guia de instalação
+├── Packages/
+└── ProjectSettings/
+```
