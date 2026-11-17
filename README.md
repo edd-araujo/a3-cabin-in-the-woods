@@ -110,6 +110,7 @@ O comando termina com código `0` se todos os testes passarem e `2` se algum fal
 │   │   ├── Prefabs/        # Cabana, Interior, Exterior, Jogador
 │   │   ├── Scenes/
 │   │   ├── Scripts/
+│   │   ├── Shaders/        # shaders próprios (ex.: céu do entardecer)
 │   │   ├── Tests/          # testes Edit Mode e Play Mode (+ cena mínima de teste)
 │   │   └── Textures/
 │   └── Settings/           # configurações do URP
