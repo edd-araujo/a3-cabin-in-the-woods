@@ -5,6 +5,7 @@
         "CabinInTheWoods",
         "Unity.InputSystem",
         "Unity.InputSystem.TestFramework",
+        "UnityEngine.UI",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

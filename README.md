@@ -83,7 +83,7 @@ O guia completo de instalação (Git LFS, Blender, Unity Hub e editor) está em 
    No Windows, clone perto da raiz do disco (ex.: `C:\Dev`) para não passar do limite de 260 caracteres nos caminhos.
 
 3. No **Unity Hub**: _Projects → Add → Add project from disk_ e selecione a pasta clonada. Se o Hub pedir, instale a versão **6000.3.28f1**.
-4. Abra a cena principal `Assets/_Project/Scenes/Principal.unity` e aperte **Play**.
+4. Abra a tela inicial `Assets/_Project/Scenes/MenuInicial.unity` e aperte **Play** (ou abra direto a cena principal `Assets/_Project/Scenes/Principal.unity`).
 
 ### Rodando os testes
 
