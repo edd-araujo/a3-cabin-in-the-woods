@@ -5,7 +5,8 @@ using UnityEngine.SceneManagement;
 namespace CabinInTheWoods.UI
 {
     /// <summary>
-    /// Pause menu: the Pause key (Esc) stops game time and the player, and shows the menu with the cursor free.
+    /// Pause menu: the Pause key (Esc) stops game time, the sounds and the player, and shows the menu with the
+    /// cursor free.
     /// Esc again, or Continuar, goes back to the game. Sair asks first; while it asks, Esc only closes the question.
     /// </summary>
     public class PauseMenu : MonoBehaviour
@@ -35,8 +36,10 @@ namespace CabinInTheWoods.UI
 
         void OnDestroy()
         {
-            // Game time is global and outlives this scene: leaving it stopped would freeze the next one.
+            // Game time and sound are global and outlive this scene: leaving them stopped would freeze
+            // and mute the next one.
             Time.timeScale = 1f;
+            AudioListener.pause = false;
         }
 
         void Update()
@@ -72,6 +75,9 @@ namespace CabinInTheWoods.UI
         {
             paused = value;
             Time.timeScale = paused ? 0f : 1f;
+            // Every sound pauses and later picks up where it stopped. A sound meant to keep playing over the menu
+            // (music, button clicks) sets ignoreListenerPause on its AudioSource.
+            AudioListener.pause = paused;
             foreach (var component in stoppedWhilePaused)
                 component.enabled = !paused;
             menu.SetActive(paused);

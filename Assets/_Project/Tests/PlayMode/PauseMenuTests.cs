@@ -47,6 +47,19 @@ namespace CabinInTheWoods.Tests
         }
 
         [UnityTest]
+        public IEnumerator Pausing_StopsTheSoundsUntilContinuar()
+        {
+            yield return LoadTestScene();
+
+            yield return PressEsc();
+            Assert.That(AudioListener.pause, Is.True, "sounds while paused");
+
+            MenuButtons.Click("Continuar");
+            yield return null;
+            Assert.That(AudioListener.pause, Is.False, "sounds after Continuar");
+        }
+
+        [UnityTest]
         public IEnumerator ClickingSairThenNao_AsksFirstAndStaysPaused()
         {
             yield return LoadTestScene();
