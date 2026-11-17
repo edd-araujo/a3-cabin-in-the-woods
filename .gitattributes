@@ -9,6 +9,9 @@
 *.meta      text eol=lf
 *.cs        text diff=csharp
 
+# Unity always saves TerrainData in binary, even with Force Text serialization
+Assets/_Project/Art/Terreno/*.asset filter=lfs diff=lfs merge=lfs -text
+
 # Large binary files go through Git LFS
 *.blend     filter=lfs diff=lfs merge=lfs -text
 *.fbx       filter=lfs diff=lfs merge=lfs -text

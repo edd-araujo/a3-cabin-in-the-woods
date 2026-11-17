@@ -3,6 +3,7 @@
     "rootNamespace": "CabinInTheWoods.Tests",
     "references": [
         "CabinInTheWoods",
+        "CabinInTheWoods.Editor",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],
