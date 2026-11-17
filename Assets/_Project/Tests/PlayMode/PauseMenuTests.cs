@@ -48,6 +48,23 @@ namespace CabinInTheWoods.Tests
             AssertCursorLocked(true);
         }
 
+        [UnityTest]
+        public IEnumerator ClickingSairThenNao_AsksFirstAndStaysPaused()
+        {
+            yield return LoadTestScene();
+            yield return PressEsc();
+
+            ClickButton("Sair");
+            yield return null;
+            Assert.That(IsShown("Sim"), Is.True, "asks before quitting");
+
+            ClickButton("Nao");
+            yield return null;
+            Assert.That(IsShown("Sim"), Is.False, "question closed");
+            Assert.That(IsShown("Continuar"), Is.True, "pause menu still open");
+            Assert.That(Time.timeScale, Is.EqualTo(0f), "game time");
+        }
+
         IEnumerator LoadTestScene()
         {
             yield return EditorSceneManager.LoadSceneAsyncInPlayMode(
@@ -71,6 +88,10 @@ namespace CabinInTheWoods.Tests
             var button = Object.FindObjectsByType<Button>(FindObjectsSortMode.None).Single(b => b.name == name);
             button.onClick.Invoke();
         }
+
+        // Only buttons on screen are found: hidden ones are inactive.
+        static bool IsShown(string buttonName) =>
+            Object.FindObjectsByType<Button>(FindObjectsSortMode.None).Any(b => b.name == buttonName);
 
         IEnumerator PressEsc()
         {

@@ -6,13 +6,15 @@ namespace CabinInTheWoods.UI
 {
     /// <summary>
     /// Pause menu: the Pause key (Esc) stops game time and the player, and shows the menu with the cursor free.
-    /// Esc again, or Continuar, goes back to the game.
+    /// Esc again, or Continuar, goes back to the game. Sair asks first; while it asks, Esc only closes the question.
     /// </summary>
     public class PauseMenu : MonoBehaviour
     {
         [SerializeField] InputActionReference pauseAction;
         [Tooltip("Shown only while the game is paused.")]
         [SerializeField] GameObject menu;
+        [Tooltip("\"Deseja sair do jogo?\" with Sim and Não, over the menu.")]
+        [SerializeField] GameObject quitQuestion;
         [Tooltip("Player components that stop while the game is paused: walking, looking and interacting. " +
                  "The first-person controller frees the cursor while it is stopped.")]
         [SerializeField] Behaviour[] stoppedWhilePaused;
@@ -23,6 +25,7 @@ namespace CabinInTheWoods.UI
         void Awake()
         {
             menu.SetActive(false);
+            quitQuestion.SetActive(false);
         }
 
         void OnEnable()
@@ -40,7 +43,9 @@ namespace CabinInTheWoods.UI
         {
             if (!pauseAction.action.WasPressedThisFrame())
                 return;
-            if (paused)
+            if (quitQuestion.activeSelf)
+                CancelQuit();
+            else if (paused)
                 Resume();
             else
                 Pause();
@@ -63,7 +68,19 @@ namespace CabinInTheWoods.UI
             SceneManager.LoadScene(mainMenuScene); // game time starts again when this player is destroyed
         }
 
-        /// <summary>Sair: closes the program.</summary>
+        /// <summary>Sair: asks whether to close the program.</summary>
+        public void AskToQuit()
+        {
+            quitQuestion.SetActive(true);
+        }
+
+        /// <summary>Não: back to the pause menu.</summary>
+        public void CancelQuit()
+        {
+            quitQuestion.SetActive(false);
+        }
+
+        /// <summary>Sim: closes the program.</summary>
         public void Quit()
         {
             Game.Quit();
