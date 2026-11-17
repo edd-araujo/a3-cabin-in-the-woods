@@ -328,6 +328,7 @@ RectTransform:
   - {fileID: 603556546}
   - {fileID: 1131569537}
   - {fileID: 1868040891}
+  - {fileID: 1541539081489966869}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -897,9 +898,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 267325262}
-        m_TargetAssemblyTypeName: CabinInTheWoods.UI.MainMenu, CabinInTheWoods
-        m_MethodName: Quit
+      - m_Target: {fileID: 1541539081489966870}
+        m_TargetAssemblyTypeName: CabinInTheWoods.UI.QuitQuestion, CabinInTheWoods
+        m_MethodName: Ask
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1225,6 +1226,127 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2144315214}
   m_CullTransparentMesh: 1
+--- !u!1001 &1541539081489966868
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 267325266}
+    m_Modifications:
+    - target: {fileID: 3191135531572368762, guid: f8653bde8677f4c6ca4d49cd4b2b7131, type: 3}
+      propertyPath: m_Name
+      value: ConfirmarSaida
+      objectReference: {fileID: 0}
+    - target: {fileID: 3191135531572368762, guid: f8653bde8677f4c6ca4d49cd4b2b7131, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6138607077934778973, guid: f8653bde8677f4c6ca4d49cd4b2b7131, type: 3}
+      propertyPath: m_FontData.m_MaxSize
+      value: 52
+      objectReference: {fileID: 0}
+    - target: {fileID: 9045023349316323251, guid: f8653bde8677f4c6ca4d49cd4b2b7131, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 9045023349316323251, guid: f8653bde8677f4c6ca4d49cd4b2b7131, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 9045023349316323251, guid: f8653bde8677f4c6ca4d49cd4b2b7131, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9045023349316323251, guid: f8653bde8677f4c6ca4d49cd4b2b7131, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9045023349316323251, guid: f8653bde8677f4c6ca4d49cd4b2b7131, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9045023349316323251, guid: f8653bde8677f4c6ca4d49cd4b2b7131, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9045023349316323251, guid: f8653bde8677f4c6ca4d49cd4b2b7131, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9045023349316323251, guid: f8653bde8677f4c6ca4d49cd4b2b7131, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9045023349316323251, guid: f8653bde8677f4c6ca4d49cd4b2b7131, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9045023349316323251, guid: f8653bde8677f4c6ca4d49cd4b2b7131, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9045023349316323251, guid: f8653bde8677f4c6ca4d49cd4b2b7131, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9045023349316323251, guid: f8653bde8677f4c6ca4d49cd4b2b7131, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9045023349316323251, guid: f8653bde8677f4c6ca4d49cd4b2b7131, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9045023349316323251, guid: f8653bde8677f4c6ca4d49cd4b2b7131, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9045023349316323251, guid: f8653bde8677f4c6ca4d49cd4b2b7131, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9045023349316323251, guid: f8653bde8677f4c6ca4d49cd4b2b7131, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9045023349316323251, guid: f8653bde8677f4c6ca4d49cd4b2b7131, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9045023349316323251, guid: f8653bde8677f4c6ca4d49cd4b2b7131, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9045023349316323251, guid: f8653bde8677f4c6ca4d49cd4b2b7131, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9045023349316323251, guid: f8653bde8677f4c6ca4d49cd4b2b7131, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f8653bde8677f4c6ca4d49cd4b2b7131, type: 3}
+--- !u!224 &1541539081489966869 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 9045023349316323251, guid: f8653bde8677f4c6ca4d49cd4b2b7131, type: 3}
+  m_PrefabInstance: {fileID: 1541539081489966868}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1541539081489966870 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7454229373323896087, guid: f8653bde8677f4c6ca4d49cd4b2b7131, type: 3}
+  m_PrefabInstance: {fileID: 1541539081489966868}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 857809f977073420e925dcf4f61fee39, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: CabinInTheWoods::CabinInTheWoods.UI.QuitQuestion
 --- !u!1001 &3789056775404463572
 PrefabInstance:
   m_ObjectHideFlags: 0

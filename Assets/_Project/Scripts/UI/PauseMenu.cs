@@ -13,8 +13,8 @@ namespace CabinInTheWoods.UI
         [SerializeField] InputActionReference pauseAction;
         [Tooltip("Shown only while the game is paused.")]
         [SerializeField] GameObject menu;
-        [Tooltip("\"Deseja sair do jogo?\" with Sim and Não, over the menu.")]
-        [SerializeField] GameObject quitQuestion;
+        [Tooltip("Asked by Sair, over the menu.")]
+        [SerializeField] QuitQuestion quitQuestion;
         [Tooltip("Player components that stop while the game is paused: walking, looking and interacting. " +
                  "The first-person controller frees the cursor while it is stopped.")]
         [SerializeField] Behaviour[] stoppedWhilePaused;
@@ -25,7 +25,7 @@ namespace CabinInTheWoods.UI
         void Awake()
         {
             menu.SetActive(false);
-            quitQuestion.SetActive(false);
+            quitQuestion.Close();
         }
 
         void OnEnable()
@@ -43,8 +43,8 @@ namespace CabinInTheWoods.UI
         {
             if (!pauseAction.action.WasPressedThisFrame())
                 return;
-            if (quitQuestion.activeSelf)
-                CancelQuit();
+            if (quitQuestion.IsOpen)
+                quitQuestion.Close();
             else if (paused)
                 Resume();
             else
@@ -66,24 +66,6 @@ namespace CabinInTheWoods.UI
         public void BackToMainMenu()
         {
             SceneManager.LoadScene(mainMenuScene); // game time starts again when this player is destroyed
-        }
-
-        /// <summary>Sair: asks whether to close the program.</summary>
-        public void AskToQuit()
-        {
-            quitQuestion.SetActive(true);
-        }
-
-        /// <summary>Não: back to the pause menu.</summary>
-        public void CancelQuit()
-        {
-            quitQuestion.SetActive(false);
-        }
-
-        /// <summary>Sim: closes the program.</summary>
-        public void Quit()
-        {
-            Game.Quit();
         }
 
         void SetPaused(bool value)
