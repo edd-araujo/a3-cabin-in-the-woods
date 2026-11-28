@@ -4,7 +4,8 @@ namespace CabinInTheWoods.Interaction
 {
     /// <summary>
     /// A door that swings open or closed around its hinge when the player interacts with it.
-    /// Put it on the hinge object (the door's pivot), with the door's collider on a child.
+    /// Put it on an object whose pivot is the door's hinge (such as a modeled door with its pivot
+    /// on the hinge), with the door's collider on that object or on a child.
     /// The door starts closed, in the rotation it has in the scene.
     /// </summary>
     [RequireComponent(typeof(AudioSource))]
