@@ -7,11 +7,6 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: LuzQuente
-    second: {fileID: 2100000, guid: 168293d00e59943b38d96ecc6d8b2743, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
       name: Madeira
     second: {fileID: 2100000, guid: d33a11a453e9748e9b6809181055661f, type: 2}
   - first:
@@ -34,6 +29,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: Telhado
     second: {fileID: 2100000, guid: 706fbb6a7db1d4c25ade0b7ec6ebc22f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Vidro
+    second: {fileID: 2100000, guid: 7f8bdc48dc0da4005a633a15b7eb63d2, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0
