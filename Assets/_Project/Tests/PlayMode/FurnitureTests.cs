@@ -26,7 +26,8 @@ namespace CabinInTheWoods.Tests
         // the bed and the table are on the -X side, the floor of the room is 0.32 m up.
         static readonly Vector3 OnTheStep = new Vector3(0.1f, 0f, -4.5f);
         const float IntoTheRoom = 4.5f;   // from the step to the middle of the room
-        const float PastThePiece = 2.5f; // from each furniture test's start point, past the piece
+        const float PastThePiece = 2.5f;  // from each furniture test's start point, past the piece
+        const float Floor = 0.32f;
         const float Feet = 0.4f;          // just above the room's floor
 
         GameObject furniture;
@@ -37,7 +38,6 @@ namespace CabinInTheWoods.Tests
         static CharacterController PlayerBody =>
             AssetDatabase.LoadAssetAtPath<GameObject>(PlayerPrefabPath).GetComponent<CharacterController>();
 
-        [Test]
         [TestCase("Cama", TestName = "TheBed_IsBuiltFromTheModel_WithNoGrayBoxesLeft")]
         [TestCase("Mesa", TestName = "TheTable_IsBuiltFromTheModel_WithNoGrayBoxesLeft")]
         [TestCase("Cadeira_1", TestName = "TheFirstChair_IsBuiltFromTheModel_WithNoGrayBoxesLeft")]
@@ -54,6 +54,8 @@ namespace CabinInTheWoods.Tests
         }
 
         // Walking from the middle of the room toward the left wall, along a line that meets only that piece.
+        // The body is lifted just past the highest step the player can take, so a hit also means
+        // the player can't step up onto the piece.
         [UnityTest]
         [TestCase("Cama", -0.2f, 1.3f, ExpectedResult = null, TestName = "TheBed_StopsThePlayer")]
         [TestCase("Mesa", 0.6f, -1.05f, ExpectedResult = null, TestName = "TheTable_StopsThePlayer")]
@@ -63,8 +65,9 @@ namespace CabinInTheWoods.Tests
         {
             yield return PlaceTheRoom();
             var start = new Vector3(startX, 0f, startZ);
+            var overAStep = Floor + PlayerBody.stepOffset + 0.01f;
 
-            var blocked = WalkThePlayer(start, Vector3.left, PastThePiece, out var hit);
+            var blocked = WalkThePlayer(start, Vector3.left, PastThePiece, overAStep, out var hit);
 
             Assert.That(blocked, Is.True, $"the player walked through {piece}");
             Assert.That(hit.collider.transform.IsChildOf(Piece(furniture, piece)), Is.True,
@@ -79,7 +82,7 @@ namespace CabinInTheWoods.Tests
             yield return new WaitForSeconds(1.5f); // well past the door's swing time
             Physics.SyncTransforms();
 
-            var blocked = WalkThePlayer(OnTheStep, Vector3.forward, IntoTheRoom, out var hit);
+            var blocked = WalkThePlayer(OnTheStep, Vector3.forward, IntoTheRoom, Feet, out var hit);
 
             Assert.That(blocked, Is.False, $"the player bumped into {(blocked ? hit.collider.name : "")}");
         }
@@ -102,11 +105,12 @@ namespace CabinInTheWoods.Tests
             return piece;
         }
 
-        // Sweeps a capsule the size of the player's body, from a spot given in the cabin's space.
-        bool WalkThePlayer(Vector3 start, Vector3 direction, float distance, out RaycastHit hit)
+        // Sweeps a capsule the size of the player's body, from a spot given in the cabin's space,
+        // with its feet `feetHeight` above the cabin's ground.
+        bool WalkThePlayer(Vector3 start, Vector3 direction, float distance, float feetHeight, out RaycastHit hit)
         {
             var body = PlayerBody;
-            var feet = cabin.transform.TransformPoint(start) + Vector3.up * Feet;
+            var feet = cabin.transform.TransformPoint(start) + Vector3.up * feetHeight;
             var bottom = feet + Vector3.up * body.radius;
             var top = feet + Vector3.up * (body.height - body.radius);
             return Physics.CapsuleCast(bottom, top, body.radius, cabin.transform.TransformDirection(direction),
