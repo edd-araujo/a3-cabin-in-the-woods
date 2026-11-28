@@ -14,10 +14,12 @@ namespace CabinInTheWoods.Tests
 
         // Away from the origin, where other tests put things. The fireplace, lamps and cabin all share
         // the cabin's space: the front faces -Z, the fireplace stands against the right wall (+X).
-        static readonly Vector3 Spot = new Vector3(0f, 0f, 60f);
+        static readonly Vector3 AwayFromOtherTests = new Vector3(0f, 0f, 60f);
 
         GameObject fireplaceAndLamps;
         GameObject cabin;
+
+        static GameObject CabinPrefab => AssetDatabase.LoadAssetAtPath<GameObject>(CabinPrefabPath);
 
         static GameObject FireplaceAndLampsPrefab =>
             AssetDatabase.LoadAssetAtPath<GameObject>(FireplaceAndLampsPrefabPath);
@@ -159,13 +161,13 @@ namespace CabinInTheWoods.Tests
 
         void Place()
         {
-            fireplaceAndLamps = Object.Instantiate(FireplaceAndLampsPrefab, Spot, Quaternion.identity);
+            fireplaceAndLamps = Object.Instantiate(FireplaceAndLampsPrefab, AwayFromOtherTests, Quaternion.identity);
             Physics.SyncTransforms();
         }
 
         void PlaceCabin()
         {
-            cabin = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(CabinPrefabPath), Spot, Quaternion.identity);
+            cabin = Object.Instantiate(CabinPrefab, AwayFromOtherTests, Quaternion.identity);
             Physics.SyncTransforms();
         }
 
