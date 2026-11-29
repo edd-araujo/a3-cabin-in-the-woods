@@ -43,7 +43,7 @@ O jogador chega pela trilha até uma cabana de madeira, iluminada por dentro, no
 - **Exterior:** clareira com trilha de terra, pinheiros e rochas, um pequeno lago com deque de madeira e uma pilha de lenha ao lado da cabana.
 - **Interior:** um cômodo único com lareira, cama, mesa com cadeiras, estante com livros, tapete e luminárias.
 - **Interações:** abrir e fechar a porta, ligar e desligar as luminárias e acender e apagar a lareira, com dicas na tela ("Pressione E para…").
-- **Som:** ambiente de floresta do lado de fora e fogo crepitando perto da lareira.
+- **Som:** ambiente de floresta do lado de fora, fogo crepitando perto da lareira e música calma de vez em quando, com longos silêncios entre as faixas (continua tocando no menu de pausa).
 - **Menus:** tela inicial e menu de pausa, com todos os textos em português.
 - **Plataformas:** Windows e macOS.
 
