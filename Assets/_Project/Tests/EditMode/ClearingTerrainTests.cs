@@ -25,6 +25,7 @@ namespace CabinInTheWoods.Tests
             {
                 if (x * x + z * z > 13f * 13f) continue;
                 var height = ClearingTerrain.HeightAt(x, z);
+                if (IsUnderTheWater(height)) continue;
                 lowest = Mathf.Min(lowest, height);
                 highest = Mathf.Max(highest, height);
             }
@@ -46,7 +47,7 @@ namespace CabinInTheWoods.Tests
         }
 
         [Test]
-        public void InsideTheBoundary_NoSlopeIsSteeperThanAGentleHill()
+        public void InsideTheBoundary_NoSlopeOutOfTheWaterIsSteeperThanAGentleHill()
         {
             const float step = 0.25f;
             var maxRise = Mathf.Tan(20f * Mathf.Deg2Rad) * step;
@@ -56,18 +57,52 @@ namespace CabinInTheWoods.Tests
                 if (x * x + z * z > 17.5f * 17.5f) continue;
                 var here = ClearingTerrain.HeightAt(x, z);
 
-                Assert.That(Mathf.Abs(ClearingTerrain.HeightAt(x + step, z) - here), Is.LessThan(maxRise), $"at ({x}, {z})");
-                Assert.That(Mathf.Abs(ClearingTerrain.HeightAt(x, z + step) - here), Is.LessThan(maxRise), $"at ({x}, {z})");
+                // A step is walkable unless both ends are under the water, so the waterline counts too.
+                foreach (var next in new[] { ClearingTerrain.HeightAt(x + step, z), ClearingTerrain.HeightAt(x, z + step) })
+                    if (!IsUnderTheWater(here) || !IsUnderTheWater(next))
+                        Assert.That(Mathf.Abs(next - here), Is.LessThan(maxRise), $"at ({x}, {z})");
+            }
+        }
+
+        static bool IsUnderTheWater(float height) => height < ClearingTerrain.PondWaterLevel;
+
+        // The pond sits at the front left of the clearing, centered near (-8, -9).
+        [Test]
+        public void ThePond_IsABasinWellBelowTheWater()
+        {
+            Assert.That(ClearingTerrain.HeightAt(-8f, -9f), Is.LessThan(ClearingTerrain.PondWaterLevel - 0.5f));
+        }
+
+        // About 12 x 10 m around the pond's center: its banks, off the trail.
+        static Vector2 AroundThePond(int degrees) =>
+            new(-8f + 6.2f * Mathf.Cos(degrees * Mathf.Deg2Rad), -9f + 5.2f * Mathf.Sin(degrees * Mathf.Deg2Rad));
+
+        [Test]
+        public void AllAroundThePond_TheGroundRisesAboveTheWater()
+        {
+            for (var degrees = 0; degrees < 360; degrees += 10)
+            {
+                var point = AroundThePond(degrees);
+                Assert.That(ClearingTerrain.HeightAt(point.x, point.y), Is.GreaterThan(ClearingTerrain.PondWaterLevel + 0.15f),
+                    $"at {point}");
             }
         }
 
         [Test]
-        public void TheGroundUnderThePondAndTheDock_IsFlatAtZero()
+        public void AllAroundThePond_TheShoreIsMud()
         {
-            // Placeholder water: 9.6 x 7.6 m centered at (-8, -9), its surface just above y = 0.
-            for (var x = -12.8f; x <= -3.2f; x += 0.25f)
-            for (var z = -12.8f; z <= -5.2f; z += 0.25f)
-                Assert.That(ClearingTerrain.HeightAt(x, z), Is.EqualTo(0f).Within(0.005f), $"at ({x}, {z})");
+            for (var degrees = 0; degrees < 360; degrees += 10)
+            {
+                // Walking in from the bank toward the center, until the water's edge.
+                var from = AroundThePond(degrees);
+                var center = new Vector2(-8f, -9f);
+                var shore = from;
+                for (var step = 0; step <= 100 && ClearingTerrain.HeightAt(shore.x, shore.y) > ClearingTerrain.PondWaterLevel; step++)
+                    shore = Vector2.Lerp(from, center, step / 100f);
+
+                Assert.That(shore, Is.Not.EqualTo(center), $"from {from}, never reached the water");
+                Assert.That(ClearingTerrain.DirtAt(shore.x, shore.y), Is.GreaterThan(0.9f), $"at {shore}");
+            }
         }
 
         // Centers of the gray-box trail pieces, from the door step out to the front of the clearing.

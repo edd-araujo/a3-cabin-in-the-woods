@@ -7,6 +7,9 @@ namespace CabinInTheWoods.Environment
     /// </summary>
     public static class ClearingTerrain
     {
+        /// <summary>Height (y) of the pond's water surface.</summary>
+        public const float PondWaterLevel = -0.25f;
+
         // Gentle bumps across the clearing.
         const float BumpHeight = 0.3f;
         const float BumpSize = 9f;
@@ -21,9 +24,18 @@ namespace CabinInTheWoods.Environment
 
         // Flat pad under the cabin, its front step, the chimney and the woodpile on the right.
         static readonly Rect CabinPad = Rect.MinMaxRect(-3.8f, -3.9f, 6.5f, 3.3f);
-        // Flat ground under the placeholder pond and its dock, at the front left.
-        static readonly Rect PondPad = Rect.MinMaxRect(-13.3f, -13.3f, -2.7f, -4.7f);
         const float PadBlend = 3.5f;
+
+        // Pond at the front left: a basin whose shoreline is a wobbly ellipse. The ground slopes from the clearing's
+        // level down past the water to the bed, gently enough above the water to walk down to the shore.
+        static readonly Vector2 PondCenter = new(-8f, -9f);
+        static readonly Vector2 PondRadii = new(4.4f, 3.5f);
+        const float PondBedHeight = -0.9f;
+        const float PondBankWidth = 1.5f;   // from the clearing's level down to the water
+        const float PondShelfWidth = 2.7f;  // from the water down to the bed
+        // A strip of mud along the shore, and under the water.
+        const float ShoreMudWidth = 0.3f;
+        const float ShoreMudSoftness = 0.4f;
 
         // Dirt trail from the door step out through the front of the clearing, winding gently (same curve as the
         // Blender blockout). It fades out among the trees.
@@ -50,11 +62,12 @@ namespace CabinInTheWoods.Environment
         {
             var flat = FlatPadWeight(x, z);
             var bumps = Bumps(x, z) * (1f - TrailLevelWeight(x, z));
-            return (bumps + EdgeRise(x, z)) * (1f - flat);
+            return (bumps + EdgeRise(x, z)) * (1f - flat) + PondDip(x, z);
         }
 
         /// <summary>How much of the ground is dirt (1) instead of grass (0) at a world position.</summary>
-        public static float DirtAt(float x, float z) => Mathf.Max(TrailDirt(x, z), YardDirt(x, z));
+        public static float DirtAt(float x, float z) =>
+            Mathf.Max(TrailDirt(x, z), YardDirt(x, z), ShoreMud(x, z));
 
         static float TrailX(float z) => TrailSwing * Mathf.Sin((z + TrailBendOffsetZ) * TrailBendsPerMeter);
 
@@ -74,6 +87,9 @@ namespace CabinInTheWoods.Environment
             var along = Ramp(TrailFadeEndZ, TrailFadeStartZ, z);
             return across * along;
         }
+
+        static float ShoreMud(float x, float z) =>
+            Falloff((DistanceFromShore(x, z) - ShoreMudWidth) / ShoreMudSoftness);
 
         static float YardDirt(float x, float z)
         {
@@ -95,8 +111,28 @@ namespace CabinInTheWoods.Environment
 
         static float FlatPadWeight(float x, float z)
         {
-            var distance = Mathf.Min(DistanceOutside(CabinPad, x, z), DistanceOutside(PondPad, x, z));
+            var outsideThePond = Mathf.Max(DistanceFromShore(x, z) - PondBankWidth, 0f);
+            var distance = Mathf.Min(DistanceOutside(CabinPad, x, z), outsideThePond);
             return Falloff(distance / PadBlend);
+        }
+
+        /// <summary>The pond basin's change to the ground's height at a world position: negative in it, 0 away from it.</summary>
+        static float PondDip(float x, float z)
+        {
+            var acrossTheSlope = (DistanceFromShore(x, z) + PondShelfWidth) / (PondShelfWidth + PondBankWidth);
+            return PondBedHeight * Falloff(acrossTheSlope);
+        }
+
+        /// <summary>Roughly how far a world position is outside the pond's shoreline, in meters (negative inside).</summary>
+        static float DistanceFromShore(float x, float z)
+        {
+            var offset = new Vector2(x, z) - PondCenter;
+            var angle = Mathf.Atan2(offset.y, offset.x);
+            // Two gentle bulges and dents so the shoreline isn't a perfect ellipse.
+            var wobble = 1f + 0.08f * Mathf.Sin(2f * angle + 0.7f) + 0.06f * Mathf.Sin(3f * angle + 2.1f);
+            var shoreRadii = new Vector2(offset.x / PondRadii.x, offset.y / PondRadii.y).magnitude / wobble;
+            var shoreRadius = offset.sqrMagnitude > 0f ? offset.magnitude / shoreRadii : PondRadii.y;
+            return (shoreRadii - 1f) * shoreRadius;
         }
 
         /// <summary>1 at or below 0, easing smoothly down to 0 at 1 and beyond.</summary>
