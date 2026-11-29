@@ -68,6 +68,25 @@ namespace CabinInTheWoods.Tests
             }
         }
 
+        // How far up from its lowest point a pine's trunk counts as its foot.
+        const float TrunkFoot = 0.3f;
+
+        // Stands on the ground: all around the foot of its trunk, the trunk goes into the ground,
+        // so no gap shows beneath it, even on a slope.
+        [Test]
+        public void EveryPine_StandsOnTheGround_WithNoGapUnderItsTrunk()
+        {
+            foreach (var pine in Group("Pinheiros"))
+            {
+                var vertices = WorldVertices(pine);
+                var lowest = vertices.Min(v => v.y);
+                var foot = vertices.Where(v => v.y < lowest + TrunkFoot);
+                var groundUnder = foot.Min(v => ClearingTerrain.HeightAt(v.x, v.z));
+
+                Assert.That(lowest, Is.LessThan(groundUnder), $"{pine.name} floats above the ground");
+            }
+        }
+
         static List<Vector3> WorldVertices(Transform piece) =>
             piece.GetComponentsInChildren<MeshFilter>(true)
                 .SelectMany(meshFilter => meshFilter.sharedMesh.vertices
