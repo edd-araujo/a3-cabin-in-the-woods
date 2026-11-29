@@ -2,7 +2,7 @@
 
 Ambiente virtual imersivo e explorável em primeira pessoa, com modelos 3D feitos no **Blender** e o ambiente montado no **Unity**.
 
-> **Status:** em desenvolvimento. O andamento está nas [issues](https://github.com/edd-araujo/a3-cabin-in-the-woods/issues) do repositório.
+> **Status:** concluído. A versão 1.0.0 está disponível para download na [página de release](https://github.com/edd-araujo/a3-cabin-in-the-woods/releases/tag/v1.0.0).
 
 ## Sobre o projeto
 
