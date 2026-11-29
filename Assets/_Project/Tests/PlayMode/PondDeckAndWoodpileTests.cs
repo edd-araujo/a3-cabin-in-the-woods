@@ -32,6 +32,7 @@ namespace CabinInTheWoods.Tests
         // Same as the player's controller (FirstPersonController).
         const float WalkingSpeed = 3.5f;          // meters per second
         const float GroundedVerticalSpeed = -2f;  // keeps the body pressed to the ground
+        const float Gravity = -9.81f;
 
         GameObject ground;
         GameObject pondAndDeck;
@@ -87,15 +88,16 @@ namespace CabinInTheWoods.Tests
         }
 
         // From the bank about 6 m out from the pond's center (as in ClearingTerrainTests), walking at the center.
-        // Where the deck starts, the walk goes out along the deck, which is fine: it's not the water.
+        // Near the deck, a walk may end against the deck's side walls, or on the deck itself: neither is the water.
         [UnityTest]
         public IEnumerator FromAllAroundThePond_ThePlayerCantWalkIntoTheWater()
         {
             yield return PlaceTheClearing();
             var pondCenter = new Vector3(-8f, 0f, -9f);
-            var water = pondAndDeck.transform.Find("Lago/Modelo/Agua").GetComponent<Renderer>().bounds.max.y;
+            var water = Part(pondAndDeck.transform, "Lago/Modelo/Agua").GetComponent<Renderer>().bounds.max.y;
 
-            for (var degrees = 0; degrees < 360; degrees += 45)
+            // Every 15 degrees: the shore's wall is made of many short pieces, and any gap between two would show.
+            for (var degrees = 0; degrees < 360; degrees += 15)
             {
                 var radians = degrees * Mathf.Deg2Rad;
                 var bank = pondCenter + new Vector3(6.2f * Mathf.Cos(radians), 0f, 5.2f * Mathf.Sin(radians));
@@ -119,7 +121,7 @@ namespace CabinInTheWoods.Tests
         {
             yield return PlaceTheClearing();
             var cabin = PlaceTheCabin();
-            var pile = Woodpile.Find("Pilha").GetComponent<Collider>();
+            var pile = Part(Woodpile, "Pilha").GetComponent<Collider>();
             var walls = cabin.GetComponentsInChildren<Renderer>().Single(r => r.name == "Paredes").bounds;
 
             var gap = pile.bounds.min.x - walls.max.x;
@@ -137,7 +139,7 @@ namespace CabinInTheWoods.Tests
         public IEnumerator TheWoodpile_RestsOnTheGround()
         {
             yield return PlaceTheClearing();
-            var model = Woodpile.Find("Modelo").GetComponentInChildren<Renderer>().bounds;
+            var model = Part(Woodpile, "Modelo").GetComponentInChildren<Renderer>().bounds;
             var terrain = ground.GetComponentInChildren<TerrainCollider>();
 
             var groundFound = terrain.Raycast(new Ray(new Vector3(model.center.x, 10f, model.center.z), Vector3.down),
@@ -169,7 +171,14 @@ namespace CabinInTheWoods.Tests
             Assert.That(hit.collider.transform.IsChildOf(Woodpile), Is.True, $"{hit.collider.name} isn't part of the woodpile");
         }
 
-        Transform Woodpile => pondAndDeck.transform.Find("PilhaDeLenha");
+        Transform Woodpile => Part(pondAndDeck.transform, "PilhaDeLenha");
+
+        static Transform Part(Transform root, string path)
+        {
+            var part = root.Find(path);
+            Assert.That(part, Is.Not.Null, $"no {path} in {root.name}");
+            return part;
+        }
 
         // The cabin, at the clearing's origin as in the main scene.
         static GameObject PlaceTheCabin()
@@ -210,7 +219,7 @@ namespace CabinInTheWoods.Tests
             return body;
         }
 
-        // Walks the body straight at a spot (in the clearing's space), at the player's speed and with gravity.
+        // Walks the body straight at a spot (in the clearing's space), moving and falling the way the player's controller does.
         static void WalkToward(CharacterController body, Vector3 spot, float seconds)
         {
             const float step = 0.02f;
@@ -219,7 +228,9 @@ namespace CabinInTheWoods.Tests
             {
                 var toTheSpot = Flat(spot) - Flat(Local(body.transform.position));
                 var direction = toTheSpot.magnitude < 0.05f ? Vector3.zero : new Vector3(toTheSpot.x, 0f, toTheSpot.y).normalized;
-                fall = body.isGrounded ? GroundedVerticalSpeed : fall + Physics.gravity.y * step;
+                if (body.isGrounded && fall < 0f)
+                    fall = GroundedVerticalSpeed;
+                fall += Gravity * step;
                 body.Move((direction * WalkingSpeed + Vector3.up * fall) * step);
             }
         }
