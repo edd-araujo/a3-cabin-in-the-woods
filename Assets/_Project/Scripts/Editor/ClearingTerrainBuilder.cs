@@ -39,11 +39,11 @@ namespace CabinInTheWoods.Environment
         const float WallHeight = 5f;
 
         // Trees stand on the lowest ground under their trunk, a little sunk so they never float on a slope.
-        const float TrunkRadius = 0.22f;
+        // Same radius as the trunk collider of the Pinheiro1-3 prefabs.
+        const float TrunkRadius = 0.3f;
         const float TreeSink = 0.05f;
-        // A rock's pivot is this high above the ground per unit of scale (the rest of it is buried).
-        const float RockPivotHeight = 0.1f;
-        const float RockRadius = 0.5f;
+        // A rock's pivot sits on the lowest ground under it: the models keep a slice buried below the pivot.
+        const float RockRadius = 0.6f;
 
         [MenuItem("Cabana/Gerar terreno da clareira")]
         public static void Build()
@@ -156,7 +156,9 @@ namespace CabinInTheWoods.Environment
             }
         }
 
-        static void FitVegetation()
+        /// <summary>Rests the Vegetacao prefab's trees and rocks on the ground, keeping their spots.</summary>
+        [MenuItem("Cabana/Assentar pinheiros e pedras no terreno")]
+        public static void FitVegetation()
         {
             var root = PrefabUtility.LoadPrefabContents(VegetationPrefabPath);
             try
@@ -164,8 +166,7 @@ namespace CabinInTheWoods.Environment
                 foreach (Transform tree in root.transform.Find("Pinheiros"))
                     SetHeight(tree, LowestGroundAround(tree.localPosition, TrunkRadius * tree.localScale.x) - TreeSink);
                 foreach (Transform rock in root.transform.Find("Pedras"))
-                    SetHeight(rock, LowestGroundAround(rock.localPosition, RockRadius * rock.localScale.x)
-                                    + RockPivotHeight * rock.localScale.y);
+                    SetHeight(rock, LowestGroundAround(rock.localPosition, RockRadius * rock.localScale.x));
 
                 PrefabUtility.SaveAsPrefabAsset(root, VegetationPrefabPath);
             }
